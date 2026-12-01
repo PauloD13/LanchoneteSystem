@@ -1,4 +1,4 @@
-# Dicionário de Dados — Sistema Lanchonete Sabor & Cia
+# Dicionário de Dados — Sistema Foods and Goods
 
 > Derivado diretamente de `docs/02-der.dbml`. Convenções de tipo/tamanho já
 > antecipam o Modelo Lógico (PostgreSQL), mas este documento descreve o

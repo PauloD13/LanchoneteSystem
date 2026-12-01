@@ -1,4 +1,4 @@
-// Schema do Prisma — Sistema Lanchonete Sabor & Cia
+// Schema do Prisma — Sistema Foods and Goods
 //
 // IMPORTANTE: este arquivo é mantido manualmente em espelho 1:1 com
 // database/init/001_schema.sql, que é a FONTE DA VERDADE do schema do

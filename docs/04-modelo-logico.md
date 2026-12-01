@@ -1,4 +1,4 @@
-# Modelo Lógico — Sistema Lanchonete Sabor & Cia
+# Modelo Lógico — Sistema Foods and Goods
 
 > Script executável: `database/init/001_schema.sql`. Este documento explica
 > **como** o DER (`docs/02-der.dbml`) foi traduzido para esse script e

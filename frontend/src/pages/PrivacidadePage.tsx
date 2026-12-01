@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { useAuth } from "../hooks/useAuth";
+import { useConfiguracao } from "../hooks/useConfiguracao";
 import { telaInicial } from "../lib/telaInicial";
 import estilos from "./PaginaInformativa.module.css";
 
@@ -10,23 +11,35 @@ import estilos from "./PaginaInformativa.module.css";
  */
 export function PrivacidadePage() {
   const { usuario } = useAuth();
+  const { nome, privacidade } = useConfiguracao();
+  const { contato, encarregado } = privacidade;
   return (
     <main className={estilos.pagina}>
       <article className={`ui-cartao ${estilos.cartao}`}>
-        <span className={estilos.marca}>Sabor &amp; Cia</span>
+        <span className={estilos.marca}>{nome}</span>
         <h1 className={estilos.titulo}>Aviso de privacidade</h1>
         <p className="ui-suave">
-          Como a Lanchonete Sabor &amp; Cia trata os dados pessoais no sistema
-          de pedidos, conforme a Lei Geral de Proteção de Dados (Lei nº
+          Como o estabelecimento {nome} trata os dados pessoais no sistema de
+          pedidos, conforme a Lei Geral de Proteção de Dados (Lei nº
           13.709/2018).
         </p>
 
         <h2>Quem é responsável</h2>
         <p>
-          A Lanchonete Sabor &amp; Cia é a controladora dos dados. Pedidos e
-          dúvidas sobre privacidade são atendidos pela gerência, no balcão ou
-          pelo telefone da loja.
+          O estabelecimento {nome} é o controlador dos dados. Pedidos e dúvidas
+          sobre privacidade são atendidos pela gerência
+          {contato
+            ? `, pelo contato ${contato}`
+            : ", no balcão ou pelo telefone da loja"}
+          .
         </p>
+        {/* Só aparece quando o estabelecimento indicou um encarregado. */}
+        {encarregado && (
+          <p>
+            <strong>Encarregado de dados (art. 41):</strong> {encarregado.nome}
+            {encarregado.contato ? ` — ${encarregado.contato}` : ""}.
+          </p>
+        )}
 
         <h2>Quais dados guardamos e para quê</h2>
         <ul>

@@ -1,4 +1,4 @@
-// Dados de demonstração para testar as telas no navegador (Sabor & Cia).
+// Dados de demonstração para testar as telas no navegador (Foods and Goods).
 //
 // Uso, com o sistema no ar e o banco recém-criado (rode uma vez só; para
 // recomeçar, `docker compose down -v` e suba de novo):

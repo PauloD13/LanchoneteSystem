@@ -1,4 +1,5 @@
 import { Prisma } from "@prisma/client";
+import { environment } from "../config/env.js";
 import { prisma } from "../lib/prisma.js";
 import { paginar, recorte } from "../lib/paginacao.js";
 import { removerOuExplicar } from "../lib/remocao.js";
@@ -183,7 +184,7 @@ export async function exportarDados(id: number) {
   }
   return {
     geradoEm: new Date(),
-    controlador: "Lanchonete Sabor & Cia",
+    controlador: environment.NOME_DO_ESTABELECIMENTO,
     finalidade: "Cópia dos dados pessoais do cliente (LGPD, art. 18, II e V).",
     cliente: cadastro,
     pedidos,

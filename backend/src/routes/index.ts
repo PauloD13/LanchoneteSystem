@@ -1,5 +1,6 @@
 import { Router } from "express";
 import type { Request, Response } from "express";
+import { environment } from "../config/env.js";
 import { prisma } from "../lib/prisma.js";
 import { autenticar } from "../middlewares/autenticacao.js";
 import authRoutes from "./auth.routes.js";
@@ -56,6 +57,25 @@ router.get("/health", async (_req: Request, res: Response) => {
   } finally {
     clearTimeout(prazo);
   }
+});
+
+// Marca e contatos de privacidade da instalação: a tela de login e o aviso de
+// privacidade precisam deles antes de qualquer login.
+router.get("/configuracao", (_req: Request, res: Response) => {
+  const { NOME_DO_ESTABELECIMENTO: nome } = environment;
+  const encarregado = environment.ENCARREGADO_NOME
+    ? {
+        nome: environment.ENCARREGADO_NOME,
+        contato: environment.ENCARREGADO_CONTATO ?? null,
+      }
+    : null;
+  res.status(200).json({
+    nome,
+    privacidade: {
+      contato: environment.CONTATO_DE_PRIVACIDADE ?? null,
+      encarregado,
+    },
+  });
 });
 
 router.use("/auth", authRoutes);

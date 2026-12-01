@@ -1,4 +1,4 @@
-# MER Conceitual — Sistema Lanchonete Sabor & Cia
+# MER Conceitual — Sistema Foods and Goods
 
 > Status: versão final (entregável 7.1). As decisões da seção 4 foram
 > confirmadas e estão implementadas em `database/init/001_schema.sql`; o DER

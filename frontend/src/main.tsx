@@ -15,6 +15,7 @@ import { aplicarTemaSalvo } from "./lib/tema";
 import App from "./App.tsx";
 import { AuthProvider } from "./contexts/AuthProvider";
 import { AvisosProvider } from "./contexts/AvisosProvider";
+import { ConfiguracaoProvider } from "./contexts/ConfiguracaoProvider";
 
 // Antes de desenhar qualquer coisa, para a tela já nascer no tema certo.
 aplicarTemaSalvo();
@@ -22,11 +23,13 @@ aplicarTemaSalvo();
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
-      <AvisosProvider>
-        <AuthProvider>
-          <App />
-        </AuthProvider>
-      </AvisosProvider>
+      <ConfiguracaoProvider>
+        <AvisosProvider>
+          <AuthProvider>
+            <App />
+          </AuthProvider>
+        </AvisosProvider>
+      </ConfiguracaoProvider>
     </BrowserRouter>
   </StrictMode>,
 );

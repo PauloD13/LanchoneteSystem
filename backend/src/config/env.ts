@@ -95,6 +95,23 @@ const enviromentSchema = z
     // Tentativas de login ERRADAS por IP + login, a cada 15 minutos.
     LIMITE_TENTATIVAS_LOGIN: inteiro(10),
 
+    // --- Estabelecimento (marca e contatos de privacidade) --------------------
+    // O sistema é o mesmo para qualquer lanchonete; o que muda por instalação
+    // é isto. O nome aparece no login, no menu e no aviso de privacidade.
+    NOME_DO_ESTABELECIMENTO: z
+      .string()
+      .trim()
+      .min(1)
+      .max(60)
+      .default("Foods and Goods"),
+    // Contato para o cliente pedir seus dados (telefone, e-mail, balcão...).
+    // Sem ele, o aviso manda procurar a gerência.
+    CONTATO_DE_PRIVACIDADE: z.string().trim().max(200).optional(),
+    // Encarregado de dados (LGPD, art. 41): vazio até o estabelecimento
+    // indicar um; o aviso só o menciona quando há nome.
+    ENCARREGADO_NOME: z.string().trim().max(100).optional(),
+    ENCARREGADO_CONTATO: z.string().trim().max(200).optional(),
+
     // --- Frontend ------------------------------------------------------------
     // Pasta com as telas compiladas (`npm run build` do frontend). Se a pasta
     // existir, o backend as serve no mesmo endereço da API. Padrão: a pasta
