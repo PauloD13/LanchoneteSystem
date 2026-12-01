@@ -1,29 +1,31 @@
 # LGPD — Proteção de dados pessoais
 
-Como o sistema da Lanchonete Sabor & Cia atende a Lei Geral de Proteção de
-Dados (Lei nº 13.709/2018). O texto para o público (clientes e funcionários)
+Como o sistema Foods and Goods atende a Lei Geral de Proteção de Dados
+(Lei nº 13.709/2018). O estabelecimento que instala o sistema é o
+controlador dos dados; o nome dele e os contatos de privacidade vêm da
+configuração da instalação (ver README, seção "Configuração"). O texto para o público (clientes e funcionários)
 fica na tela **`/privacidade`**, aberta sem login e ligada no login, no
 perfil, no cadastro do cliente e na ficha do cliente.
 
 ## Papéis
 
-| Papel (LGPD)            | Quem                                                        |
-| ----------------------- | ----------------------------------------------------------- |
-| Controlador (art. 5º, VI) | Lanchonete Sabor & Cia                                     |
-| Encarregado (art. 41)   | A gerência da loja (atende pedidos dos titulares)           |
-| Operadores              | Nenhum: o sistema roda num servidor da própria loja         |
-| Titulares               | Clientes e funcionários                                     |
+| Papel (LGPD)              | Quem                                                                                                                                   |
+| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| Controlador (art. 5º, VI) | O estabelecimento (`NOME_DO_ESTABELECIMENTO`)                                                                                          |
+| Encarregado (art. 41)     | Indicado pelo estabelecimento (`ENCARREGADO_NOME` e `ENCARREGADO_CONTATO`); até lá, a gerência da loja atende os pedidos dos titulares |
+| Operadores                | Nenhum: o sistema roda num servidor da própria loja                                                                                    |
+| Titulares                 | Clientes e funcionários                                                                                                                |
 
 ## Dados pessoais tratados
 
-| Onde (tabela)                    | Dados                                                         | Finalidade                                           | Base legal (art. 7º)                   |
-| -------------------------------- | ------------------------------------------------------------- | ---------------------------------------------------- | -------------------------------------- |
-| `cliente`                        | nome, telefone, e-mail (opcional), endereço padrão            | registrar, preparar e entregar pedidos; contato      | V — execução de contrato               |
-| `entrega`                        | endereço da entrega (copiado no pedido)                       | entregar o pedido; histórico da entrega              | V — execução de contrato               |
-| `pedido`, `item_pedido`          | itens, valores, observações, canal, datas                     | atendimento, caixa, registro de vendas               | V e II — obrigação legal (fiscal)      |
-| `avaliacao_pedido`               | nota e comentário                                             | melhoria do atendimento (relatórios)                 | IX — legítimo interesse                |
-| `funcionario`, `funcionario_cargo` | nome, telefone, e-mail, login, hash da senha, cargos        | controle de acesso; quem atendeu e entregou o pedido | V — contrato de trabalho; IX           |
-| logs do backend                  | data, rota, status, duração, id do funcionário                | segurança, diagnóstico e registro das operações      | IX — legítimo interesse                |
+| Onde (tabela)                      | Dados                                                | Finalidade                                           | Base legal (art. 7º)              |
+| ---------------------------------- | ---------------------------------------------------- | ---------------------------------------------------- | --------------------------------- |
+| `cliente`                          | nome, telefone, e-mail (opcional), endereço padrão   | registrar, preparar e entregar pedidos; contato      | V — execução de contrato          |
+| `entrega`                          | endereço da entrega (copiado no pedido)              | entregar o pedido; histórico da entrega              | V — execução de contrato          |
+| `pedido`, `item_pedido`            | itens, valores, observações, canal, datas            | atendimento, caixa, registro de vendas               | V e II — obrigação legal (fiscal) |
+| `avaliacao_pedido`                 | nota e comentário                                    | melhoria do atendimento (relatórios)                 | IX — legítimo interesse           |
+| `funcionario`, `funcionario_cargo` | nome, telefone, e-mail, login, hash da senha, cargos | controle de acesso; quem atendeu e entregou o pedido | V — contrato de trabalho; IX      |
+| logs do backend                    | data, rota, status, duração, id do funcionário       | segurança, diagnóstico e registro das operações      | IX — legítimo interesse           |
 
 Não há dados sensíveis (art. 5º, II), dados de crianças, decisões
 automatizadas, marketing nem compartilhamento com terceiros.
@@ -50,13 +52,13 @@ Quem atende é o **gerente**, na ficha do cliente (Gerência → Clientes →
 "Dados pessoais (LGPD)"). Prazo legal de resposta: 15 dias (art. 19, II) —
 no sistema, exportação e exclusão são imediatas.
 
-| Direito                                   | Como o sistema atende                                                              |
-| ----------------------------------------- | ---------------------------------------------------------------------------------- |
-| Confirmação e acesso (I, II)              | "Exportar dados": `GET /api/clientes/:id/dados` gera um JSON com cadastro e pedidos |
-| Correção (III)                            | "Editar" na ficha do cliente (`PATCH /api/clientes/:id`)                           |
-| Anonimização ou eliminação (IV, VI)       | "Excluir dados pessoais" — ver abaixo                                              |
-| Portabilidade (V)                         | O mesmo JSON da exportação, em formato aberto                                      |
-| Informação sobre compartilhamento (VII)   | Aviso de privacidade: não há compartilhamento                                      |
+| Direito                                 | Como o sistema atende                                                               |
+| --------------------------------------- | ----------------------------------------------------------------------------------- |
+| Confirmação e acesso (I, II)            | "Exportar dados": `GET /api/clientes/:id/dados` gera um JSON com cadastro e pedidos |
+| Correção (III)                          | "Editar" na ficha do cliente (`PATCH /api/clientes/:id`)                            |
+| Anonimização ou eliminação (IV, VI)     | "Excluir dados pessoais" — ver abaixo                                               |
+| Portabilidade (V)                       | O mesmo JSON da exportação, em formato aberto                                       |
+| Informação sobre compartilhamento (VII) | Aviso de privacidade: não há compartilhamento                                       |
 
 ### Exclusão e anonimização
 
@@ -79,12 +81,12 @@ no sistema, exportação e exclusão são imediatas.
 
 ## Retenção
 
-| Dado                       | Quanto tempo                                                                  |
-| -------------------------- | ----------------------------------------------------------------------------- |
-| Cadastro do cliente        | enquanto for cliente ou até pedir a exclusão                                  |
-| Pedidos e pagamentos       | pelo prazo fiscal/contábil (5 anos é a referência usual); depois, anonimizar |
-| Funcionários               | enquanto houver vínculo e pelo prazo da legislação trabalhista; desligado é desativado, não apagado |
-| Logs do container          | conforme a rotação do Docker no servidor (configurar `max-size` no daemon)    |
+| Dado                 | Quanto tempo                                                                                        |
+| -------------------- | --------------------------------------------------------------------------------------------------- |
+| Cadastro do cliente  | enquanto for cliente ou até pedir a exclusão                                                        |
+| Pedidos e pagamentos | pelo prazo fiscal/contábil (5 anos é a referência usual); depois, anonimizar                        |
+| Funcionários         | enquanto houver vínculo e pelo prazo da legislação trabalhista; desligado é desativado, não apagado |
+| Logs do container    | conforme a rotação do Docker no servidor (configurar `max-size` no daemon)                          |
 
 A anonimização em lote de pedidos antigos não é automática: fica como
 processo da gerência (ou incremento futuro, ver README).

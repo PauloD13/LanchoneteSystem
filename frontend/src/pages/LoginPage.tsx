@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth";
 import { useAvisos } from "../hooks/useAvisos";
+import { useConfiguracao } from "../hooks/useConfiguracao";
 import { ErroDaApi, mensagemDeErro } from "../services/api";
 import { Botao } from "../components/ui/Botao";
 import { Campo } from "../components/ui/Campo";
@@ -14,6 +15,7 @@ import estilos from "./LoginPage.module.css";
 export function LoginPage() {
   const { usuario, entrar } = useAuth();
   const avisos = useAvisos();
+  const { nome } = useConfiguracao();
   const navegar = useNavigate();
   const local = useLocation();
   const [login, setLogin] = useState("");
@@ -116,7 +118,7 @@ export function LoginPage() {
 
       <main className={estilos.conteudo}>
         <div className="ui-coluna" style={{ gap: 6 }}>
-          <h1 className={estilos.marca}>Sabor &amp; Cia</h1>
+          <h1 className={estilos.marca}>{nome}</h1>
           <p
             className="ui-suave"
             style={{ font: "600 16px/24px var(--font-sans)" }}

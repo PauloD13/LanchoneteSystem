@@ -1,8 +1,10 @@
-# LanchoneteSystem
+# Foods and Goods
 
 [![CI](https://github.com/PauloD13/LanchoneteSystem/actions/workflows/ci.yml/badge.svg)](https://github.com/PauloD13/LanchoneteSystem/actions/workflows/ci.yml)
 
-Sistema acadêmico de gestão para a **Lanchonete Sabor & Cia**, desenvolvido para aplicar modelagem de banco de dados (MER/DER/3FN) e implementação fullstack com deploy em Docker Compose.
+**Foods and Goods** é um sistema de gestão de pedidos, estoque e entregas para lanchonetes: atendimento no balcão, na mesa, por telefone e por app, cozinha, entrega, pagamento, relatórios e dados pessoais tratados conforme a LGPD. O mesmo código atende qualquer estabelecimento: o nome e os contatos de privacidade são configurados por instalação (ver "Configuração" abaixo).
+
+O projeto nasceu como trabalho acadêmico de modelagem de banco de dados (MER/DER/3FN) e implementação fullstack com deploy em Docker Compose, sobre o cenário fictício da "Lanchonete Sabor & Cia" descrito em `docs/Análise de requisitos.md`. Esse cenário é a origem das regras de negócio e dos dados de demonstração; o produto não depende dele.
 
 ## Contexto do projeto
 
@@ -12,7 +14,7 @@ Este repositório implementa a situação de aprendizagem descrita em `docs/Aná
 - modelo lógico relacional normalizado;
 - documentação técnica de apoio;
 - backend conectado a PostgreSQL;
-- frontend web completo, com o design system Sabor & Cia;
+- frontend web completo, com o design system Foods and Goods;
 - deploy em Docker Compose, com CI, segurança e adequação à LGPD.
 
 O foco principal é garantir consistência entre **regras de negócio**, **schema do banco** e **camada de aplicação**.
@@ -34,7 +36,7 @@ O domínio contempla:
 ## Arquitetura do repositório
 
 ```text
-LachoneteSystem/
+LanchoneteSystem/
 ├── .github/                # CI (GitHub Actions), Dependabot e modelo de PR
 ├── backend/                # API Node.js + TypeScript + Express + Prisma Client
 │   └── tests/e2e/          # Testes automatizados de ponta a ponta
@@ -87,7 +89,12 @@ A pasta `docs/` concentra os artefatos da modelagem:
 - `04-modelo-logico.md` — tradução DER → relacional e verificação de 3FN;
 - `05-justificativas-tecnicas.md` — justificativas formais de decisões de modelagem;
 - `06-lgpd.md` — dados pessoais tratados, bases legais, retenção, direitos do
-  titular e como o sistema atende cada um.
+  titular e como o sistema atende cada um;
+- `07-seguranca.md` — modelo de ameaças: o que o sistema protege, de quem, com
+  quais controles, e o que fica por conta de quem instala.
+
+Na raiz, os arquivos legais: `LICENSE`, `NOTICE`, `THIRD_PARTY_NOTICES.md`,
+`TRADEMARK.md` e `SECURITY.md`.
 
 ## Como executar com Docker Compose (recomendado)
 
@@ -112,6 +119,15 @@ Preencha os valores obrigatórios (o próprio `.env.example` explica cada um):
 | `HOST_BACKEND_PORT`, `BACKEND_PORT`                 | Porta no servidor → porta no container                                    |
 | `JWT_SECRET`                                        | Chave que assina os logins (mínimo de 32 caracteres, aleatória e secreta) |
 | `ADMIN_LOGIN`, `ADMIN_SENHA`                        | Primeiro usuário (gerente), criado na primeira subida                     |
+
+Variáveis opcionais de **marca e privacidade**, para cada instalação ter o
+seu nome e contatos (todas no `.env.example`, comentadas):
+
+| Variável                                  | Para quê                                                                                     |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `NOME_DO_ESTABELECIMENTO`                 | Nome no login, no menu, no título da aba e no aviso de privacidade (padrão: Foods and Goods) |
+| `CONTATO_DE_PRIVACIDADE`                  | Contato para o cliente pedir seus dados (vazio: o aviso manda procurar a gerência)           |
+| `ENCARREGADO_NOME`, `ENCARREGADO_CONTATO` | Encarregado de dados (LGPD, art. 41); vazio: o aviso não menciona encarregado                |
 
 Para gerar um `JWT_SECRET`:
 
@@ -178,20 +194,20 @@ do projeto:
 
 ```bash
 # Linux / macOS / Git Bash
-docker run -d --name lachonete-db -p 5432:5432 \
-  -e POSTGRES_USER=lachonete -e POSTGRES_PASSWORD=lachonete -e POSTGRES_DB=lachonete \
+docker run -d --name foodsandgoods-db -p 5432:5432 \
+  -e POSTGRES_USER=foodsandgoods -e POSTGRES_PASSWORD=foodsandgoods -e POSTGRES_DB=foodsandgoods \
   -v "$(pwd)/database/init:/docker-entrypoint-initdb.d:ro" postgres:16-alpine
 ```
 
 ```bat
 :: Windows (Prompt de Comando)
-docker run -d --name lachonete-db -p 5432:5432 -e POSTGRES_USER=lachonete -e POSTGRES_PASSWORD=lachonete -e POSTGRES_DB=lachonete -v "%cd%\database\init:/docker-entrypoint-initdb.d:ro" postgres:16-alpine
+docker run -d --name foodsandgoods-db -p 5432:5432 -e POSTGRES_USER=foodsandgoods -e POSTGRES_PASSWORD=foodsandgoods -e POSTGRES_DB=foodsandgoods -v "%cd%\database\init:/docker-entrypoint-initdb.d:ro" postgres:16-alpine
 ```
 
-As credenciais (`lachonete`/`lachonete`) são as mesmas do
-`backend/.env.example`. Nos dias seguintes basta `docker start lachonete-db`.
+As credenciais (`foodsandgoods`/`foodsandgoods`) são as mesmas do
+`backend/.env.example`. Nos dias seguintes basta `docker start foodsandgoods-db`.
 Para recomeçar do zero (por exemplo, depois de uma mudança em
-`database/init/`): `docker rm -f -v lachonete-db` e o `docker run` de novo.
+`database/init/`): `docker rm -f -v foodsandgoods-db` e o `docker run` de novo.
 
 > Se a porta 5432 já estiver ocupada (um PostgreSQL instalado na máquina),
 > troque para `-p 5433:5432` e use `localhost:5433` na `DATABASE_URL`.
@@ -318,7 +334,7 @@ com as seções e a lista de conferência.
 - ✅ Backend completo: todos os cadastros, pedido (itens, adicionais,
   pagamentos, entrega, avaliação, histórico de status) e relatórios;
 - ✅ Autenticação, autorização por cargo e testes automatizados;
-- ✅ Frontend com o design system Sabor & Cia (tema claro e escuro): as 14
+- ✅ Frontend com o design system Foods and Goods (tema claro e escuro): as 14
   telas do protótipo (login, início, novo pedido, item, fechamento, pedidos,
   detalhe, cozinha, entregas, mesas, clientes, cardápio, estoque,
   relatórios) e as que faltavam (equipe, ajustes, histórico do entregador,
@@ -539,6 +555,25 @@ Limitações conhecidas (aceitáveis para o servidor local da sala): o tráfego 
 HTTP, sem criptografia — em uma rede não confiável seria preciso HTTPS na
 frente da API; e o contador de limite de requisições fica na memória de um
 único container.
+
+## Licença
+
+O código do Foods and Goods é licenciado sob a **Apache License 2.0**
+(`LICENSE`). Copyright 2026 Paulo Demeris Cavalcante Diniz Melo (`NOTICE`).
+
+Isso permite usar, alterar e redistribuir o código, inclusive para fins
+comerciais, mantendo os avisos de copyright e licença. A licença não traz
+garantia: o suporte e as garantias de cada implantação ficam no contrato com o
+cliente. Os componentes de terceiros e as licenças deles estão em
+`THIRD_PARTY_NOTICES.md`.
+
+## Marca
+
+O nome "Foods and Goods" e o logotipo **não** fazem parte da licença do
+código; as regras de uso estão em `TRADEMARK.md`. Cada instalação mostra o nome
+do próprio estabelecimento (`NOME_DO_ESTABELECIMENTO`, ver "Configuração"). O
+cenário "Lanchonete Sabor & Cia" de `docs/Análise de requisitos.md` é só a
+origem acadêmica das regras de negócio.
 
 ## Próximos incrementos sugeridos
 

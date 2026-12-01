@@ -1,5 +1,5 @@
 -- =============================================================================
--- Sistema Lanchonete Sabor & Cia — Dados iniciais (seed)
+-- Sistema Foods and Goods — Dados iniciais (seed)
 --
 -- Roda logo depois de 001_schema.sql (a imagem do Postgres executa os arquivos
 -- de docker-entrypoint-initdb.d em ordem alfabética), também só quando o

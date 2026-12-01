@@ -1,4 +1,4 @@
-# Frontend — Lanchonete Sabor & Cia
+# Frontend — Foods and Goods
 
 Interface web em **React 19 + TypeScript**, empacotada com **Vite** e
 navegação com **React Router 8**. Consome a API do backend por `fetch`.
@@ -31,7 +31,7 @@ Login inicial: `admin` / `admin12345` (os valores de `backend/.env.example`).
 
 ## Telas
 
-O visual segue o design system **Sabor & Cia** (`styles/tokens.css` e
+O visual segue o design system **Foods and Goods** (`styles/tokens.css` e
 `styles/bundle.css`, classes `sc-*`). Cada pessoa cai na tela do seu cargo ao
 entrar (gerente → atendente → cozinheiro → entregador, nessa prioridade).
 

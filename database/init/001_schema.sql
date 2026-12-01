@@ -1,5 +1,5 @@
 -- =============================================================================
--- Sistema Lanchonete Sabor & Cia — Modelo Lógico (DDL)
+-- Sistema Foods and Goods — Modelo Lógico (DDL)
 -- PostgreSQL 15+
 --
 -- Derivado do DER em docs/02-der.dbml. Nomenclatura em snake_case (idiomático

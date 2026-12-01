@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from "react-router";
 import { useAuth } from "../../hooks/useAuth";
+import { useConfiguracao } from "../../hooks/useConfiguracao";
 import { useConsulta } from "../../hooks/useConsulta";
 import { usePeriodico } from "../../hooks/usePeriodico";
 import { ingredientes } from "../../services/cadastros";
@@ -64,6 +65,7 @@ function Itens({
 /** Moldura da gerência: menu lateral no desktop, faixa no topo no celular. */
 export function LayoutGerencia() {
   const { usuario, sair } = useAuth();
+  const { nome } = useConfiguracao();
   // Alerta de estoque mínimo visível de qualquer tela da gerência.
   const aRepor = useConsulta("menu:repor", (s) =>
     ingredientes.listar({ repor: true, tamanhoPagina: 1 }, s),
@@ -75,7 +77,7 @@ export function LayoutGerencia() {
   return (
     <div className={estilos.gerencia}>
       <nav aria-label="Menu da gerência" className={estilos.menuLateral}>
-        <span className={estilos.marca}>Sabor &amp; Cia</span>
+        <span className={estilos.marca}>{nome}</span>
         <Itens itens={GESTAO} contadores={contadores} />
         <span className={estilos.grupoMenu}>Operação</span>
         <Itens itens={OPERACAO} />

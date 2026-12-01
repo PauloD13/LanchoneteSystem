@@ -1,4 +1,4 @@
-# Justificativas Técnicas de Modelagem — Sistema Lanchonete Sabor & Cia
+# Justificativas Técnicas de Modelagem — Sistema Foods and Goods
 
 > Atende ao item 6 do enunciado: "Redigir uma justificativa técnica curta
 > para pelo menos três decisões de modelagem tomadas." Consolida o
