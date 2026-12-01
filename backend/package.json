@@ -1,5 +1,5 @@
 {
-  "name": "backend-LSC",
+  "name": "foods-and-goods-backend",
   "version": "1.0.0",
   "description": "",
   "private": true,
@@ -16,8 +16,8 @@
     "postinstall": "prisma generate"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Paulo Demeris Cavalcante Diniz Melo",
+  "license": "Apache-2.0",
   "type": "module",
   "dependencies": {
     "@prisma/client": "^6.19.3",
